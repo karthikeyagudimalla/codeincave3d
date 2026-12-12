@@ -363,42 +363,37 @@ textarea::placeholder {
     display: inline-block;
     transform-origin: 50% 86%;
   }
-  [data-paused='false'] [data-current] .lit-heading .word {
+  main [data-current] .lit-heading .word {
     animation: turn-word 0.55s cubic-bezier(0.2, 0.7, 0.22, 1) calc(var(--word) * 62ms) backwards;
   }
-  [data-paused='false'] [data-current] .lit-heading em .word {
+  main [data-current] .lit-heading em .word {
     animation-delay: calc(0.14s + var(--word) * 55ms);
   }
-  [data-paused='false'] [data-current] .ink path {
+  main [data-current] .ink path {
     stroke-dasharray: 1;
     animation: write 0.62s 0.35s ease-out backwards;
   }
-  [data-paused='false'] [data-current] :is(.step-index, .metric strong) {
+  main [data-current] :is(.step-index, .metric strong) {
     animation: turn-word 0.46s ease-out;
   }
-  [data-paused='false'] :is([data-current], #technology) .reveal {
+  main :is([data-current], #technology) .reveal {
     animation: slide-copy 0.38s ease-out;
   }
-  [data-paused='false'] [data-current] .service-menu button {
+  main [data-current] .service-menu button {
     animation: slide-copy 0.45s ease-out backwards;
   }
-  [data-paused='false'] [data-current] .service-menu button:nth-child(2) {
+  main [data-current] .service-menu button:nth-child(2) {
     animation-delay: 0.08s;
   }
-  [data-paused='false'] [data-current] .service-menu button:nth-child(3) {
+  main [data-current] .service-menu button:nth-child(3) {
     animation-delay: 0.16s;
   }
-  [data-paused='false'] .shuffle svg {
+  main .shuffle svg {
     transition: transform 0.35s;
   }
-  [data-paused='false'] .shuffle:hover svg {
+  main .shuffle:hover svg {
     transform: rotate(180deg);
   }
-}
-[data-paused='true'] .compare:before,
-[data-paused='true'] .service-menu svg,
-[data-paused='true'] .service-menu button span::after {
-  transition: none;
 }
 @media (max-width: 1050px) {
   .service-menu {

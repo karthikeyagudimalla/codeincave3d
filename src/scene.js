@@ -112,7 +112,7 @@ export function mountScene(canvas, state, onReady, onPick) {
   function render(ms) {
     frame = null
     if (disposed || document.hidden || context.isContextLost()) return
-    const still = reduced.matches || state.paused
+    const still = reduced.matches
     const light = state.light
     if (light && !still) {
       // WebGL measures from the bottom left in drawing-buffer pixels.

@@ -1,10 +1,9 @@
 import { useEffect, useRef } from 'react'
 import './CursorLight.css'
 
-export default function CursorLight({ settings, paused }) {
+export default function CursorLight({ settings }) {
   const ref = useRef(null)
   useEffect(() => {
-    if (paused) return
     const node = ref.current
     const state = settings.current
     const enabled = matchMedia(
@@ -39,6 +38,6 @@ export default function CursorLight({ settings, paused }) {
       controller.abort()
       hide()
     }
-  }, [settings, paused])
+  }, [settings])
   return <div ref={ref} className="cursor-light" aria-hidden="true" hidden />
 }

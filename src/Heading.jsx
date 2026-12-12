@@ -43,8 +43,7 @@ export default function Heading({ lead, accent, hero = false }) {
     }
 
     function move(event) {
-      if (event.pointerType !== 'mouse' || !enabled.matches || node.closest('[data-paused="true"]'))
-        return
+      if (event.pointerType !== 'mouse' || !enabled.matches) return
       x = event.clientX
       y = event.clientY
       if (!frame) frame = requestAnimationFrame(light)

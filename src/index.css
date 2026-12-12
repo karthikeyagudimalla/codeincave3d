@@ -103,7 +103,4 @@ em {
     transition: none !important;
     animation: none !important;
   }
-  .motion {
-    display: none !important;
-  }
 }

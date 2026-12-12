@@ -53,8 +53,7 @@ nav {
   color: #eeeae7;
 }
 nav a:hover,
-.scroll:hover,
-.motion:hover {
+.scroll:hover {
   color: var(--gold);
 }
 .pill,
@@ -227,12 +226,6 @@ p,
   height: 100%;
   background: var(--gold);
   transform-origin: left;
-}
-.motion {
-  width: 36px;
-  height: 40px;
-  display: grid;
-  place-items: center;
 }
 
 h2 {

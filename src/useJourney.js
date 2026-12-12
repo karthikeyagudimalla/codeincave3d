@@ -15,7 +15,6 @@ export default function useJourney(settings, engine, enabled) {
     const world = document.querySelector('.world')
     const track = document.querySelector('.track i')
     const motion = matchMedia('(prefers-reduced-motion: reduce)')
-    const still = () => motion.matches || settings.current.paused
     let offsets, frame, flight, transition
     let current = -1
 
@@ -37,7 +36,7 @@ export default function useJourney(settings, engine, enabled) {
         current = nearest
         setActive(nearest)
       }
-      const reduced = still()
+      const reduced = motion.matches
       world.style.setProperty('--crossing', reduced ? 0 : Math.sin(Math.PI * fraction) ** 2)
       track.style.transform = `scaleX(${(position + 1) / sections.length})`
       settings.current.position = position
@@ -97,7 +96,7 @@ export default function useJourney(settings, engine, enabled) {
       flight = trip
       function move(now) {
         if (flight !== trip) return
-        const t = still() || jump || !duration ? 1 : clamp((now - start) / duration)
+        const t = motion.matches || jump || !duration ? 1 : clamp((now - start) / duration)
         const top = from + (offsets[index][edge] - from) * ease(t)
         window.scrollTo({ top, behavior: 'instant' })
         draw()
@@ -112,7 +111,7 @@ export default function useJourney(settings, engine, enabled) {
       }
       // Commit the destination before capture. The browser can suspend animation
       // frames while it waits for this callback to finish.
-      if (jump && !still() && document.startViewTransition) {
+      if (jump && !motion.matches && document.startViewTransition) {
         const view = document.startViewTransition(() => flushSync(() => move(performance.now())))
         transition = view
         // An interruption before capture rejects ready even though the update runs.
@@ -236,7 +235,7 @@ export default function useJourney(settings, engine, enabled) {
     document.addEventListener('click', navigate, { signal })
     listenForSwipe(
       signal,
-      (dir) => !still() && canStep(dir),
+      (dir) => !motion.matches && canStep(dir),
       (dir) => step(dir, false),
     )
     window.addEventListener('popstate', stop, { signal })

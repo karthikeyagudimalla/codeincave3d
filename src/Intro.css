@@ -241,7 +241,7 @@ html:has([data-passing='true']) {
   [data-opening='false'] .journey #top .headline {
     animation: homepage-rise 0.65s ease-out;
   }
-  [data-paused='false'] :is(#technology .copy, .policy-intro, .policy-text),
+  main :is(#technology .copy, .policy-intro, .policy-text),
   nav.open {
     animation: homepage-rise 0.38s ease-out;
   }

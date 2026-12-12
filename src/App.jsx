@@ -27,8 +27,6 @@ function Icon({ name = 'up-right', size = 20 }) {
     down: 'M12 3v18m-8-8 8 8 8-8',
     up: 'M12 21V3m-8 8 8-8 8 8',
     plus: 'M4 12h16M12 4v16',
-    pause: 'M8 5v14M16 5v14',
-    play: 'M6 4v16l14-8z',
     menu: 'M3 8h18M3 16h18',
     close: 'M5 5l14 14M5 19 19 5',
     rotate: 'M3 12c0-3 4-5 9-5s9 2 9 5-4 5-9 5H5m3-3-3 3 3 3M12 4v6',
@@ -353,7 +351,7 @@ function Contact({ service }) {
 const stops = [['top', 'Entrance'], ...links, ['contact', 'Contact']]
 const technologyIndex = stops.findIndex(([id]) => id === 'technology')
 
-function Controls({ active, paused, onPause, ready }) {
+function Controls({ active }) {
   const last = active === stops.length - 1
   const next = stops[(active + 1) % stops.length]
   const back = stops[(active + stops.length - 1) % stops.length]
@@ -368,15 +366,6 @@ function Controls({ active, paused, onPause, ready }) {
         {last ? 'More links' : active === 0 ? 'Scroll to explore' : next[1]}
       </a>
       <div className="switcher" role="group" aria-label="Cave navigation">
-        {ready && (
-          <button
-            className="motion"
-            aria-label={paused ? 'Play animation' : 'Pause animation'}
-            onClick={onPause}
-          >
-            <Icon name={paused ? 'play' : 'pause'} size={16} />
-          </button>
-        )}
         <span className="count" aria-live="polite">
           <span className="sr-only">{stops[active][1]}</span>0{active + 1}
           <span className="track">
@@ -642,13 +631,11 @@ export default function App({ showIntro = false, page = 'home' }) {
   const [demo, setDemo] = useState('overview')
   const [connected, setConnected] = useState(false)
   const [question, setQuestion] = useState(0)
-  const [paused, setPaused] = useState(false)
   const canvas = useRef(null)
   const engine = useRef(null)
   const settings = useRef({
     entrance: passing ? 0 : 1,
     position: technology ? technologyIndex : 0,
-    paused: false,
     service: 0,
     phase: 0,
     layer: 0,
@@ -668,9 +655,9 @@ export default function App({ showIntro = false, page = 'home' }) {
   }
   const active = technology ? technologyIndex : chapter
   useEffect(() => {
-    Object.assign(settings.current, { service, phase, layer, demo, paused, connected, question })
+    Object.assign(settings.current, { service, phase, layer, demo, connected, question })
     engine.current?.invalidate()
-  }, [service, phase, layer, demo, paused, connected, question])
+  }, [service, phase, layer, demo, connected, question])
   useEffect(() => {
     let disposed = false
     const node = canvas.current
@@ -725,7 +712,6 @@ export default function App({ showIntro = false, page = 'home' }) {
     <main
       id={page === 'home' ? undefined : 'top'}
       className={`${ready ? 'live' : 'still'} stop-${active}`}
-      data-paused={paused}
       data-opening={opening}
       data-passing={passing}
     >
@@ -755,15 +741,6 @@ export default function App({ showIntro = false, page = 'home' }) {
       ) : technology ? (
         <Chapter id="technology" rotate>
           <Technology selected={layer} setSelected={setLayer} standalone />
-          {ready && (
-            <button
-              className="motion stack-motion"
-              aria-label={paused ? 'Play animation' : 'Pause animation'}
-              onClick={() => setPaused(!paused)}
-            >
-              <Icon name={paused ? 'play' : 'pause'} size={16} />
-            </button>
-          )}
         </Chapter>
       ) : (
         <div className="journey">
@@ -777,11 +754,11 @@ export default function App({ showIntro = false, page = 'home' }) {
             <Technology selected={layer} setSelected={setLayer} />
           </Chapter>
           <Contact service={service} />
-          <Controls active={active} paused={paused} onPause={() => setPaused(!paused)} ready={ready} />
+          <Controls active={active} />
         </div>
       )}
       {!passing && <Footer page={page} />}
-      <CursorLight settings={settings} paused={paused} />
+      <CursorLight settings={settings} />
     </main>
   )
 }

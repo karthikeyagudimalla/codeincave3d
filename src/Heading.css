@@ -40,26 +40,19 @@
     transition-duration: 0.15s;
   }
 
-  [data-paused='true'] .lit-heading .letter {
-    transform: none;
-    color: var(--ink);
-    text-shadow: none;
-    transition: none;
-  }
-
-  [data-paused='false'] .text-link svg {
+  main .text-link svg {
     transition: transform 0.28s ease-out;
   }
 
-  [data-paused='false'] .text-link:hover svg {
+  main .text-link:hover svg {
     transform: translate(2px, -2px);
   }
 
-  [data-paused='false'] nav a {
+  main nav a {
     position: relative;
   }
 
-  [data-paused='false'] nav a::after {
+  main nav a::after {
     content: '';
     position: absolute;
     bottom: -6px;
@@ -70,7 +63,7 @@
     transition: transform 0.24s ease-out;
   }
 
-  [data-paused='false'] nav a:is(:hover, :focus-visible)::after {
+  main nav a:is(:hover, :focus-visible)::after {
     transform: scaleX(1);
   }
 }

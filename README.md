@@ -15,7 +15,7 @@ Serve the complete `dist/` tree with directory indexes enabled. Each page has it
 - Navigation links crossfade between distant chapters and pages in browsers with View Transition support. Longer content, the footer and the standalone pages use native scrolling.
 - Drag sculptures horizontally or vertically. When focused, arrow keys turn them and Home resets their orientation.
 - Select the service sculpture, a process layer, the dashboard, the current FAQ sculpture or the Tech Stack chip to interact directly. Corresponding text controls are also available.
-- Pausing ambient movement or enabling reduced motion removes camera travel. Browsers without WebGL 2 use still renders of the same scenes.
+- Enabling reduced motion removes camera travel. Browsers without WebGL 2 use still renders of the same scenes.
 
 ## Project files
 
