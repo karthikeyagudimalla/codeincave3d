@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
+  <defs>
+    <linearGradient id="light" gradientUnits="userSpaceOnUse" x1="143" x2="153">
+      <stop stop-color="white"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <!-- Follow the rock edges, preserving the light inside the cave. -->
+  <path fill="url(#light)" d="M135 78 155 76V140L135 136Z"/>
+  <path fill="white" d="M0 145 16 60 66 34 87 17 115 4 144 20 158 32 180 45 192 55V58L146 81 143 80V137L146 136 172 144 192 157V186H0Z"/>
+  <path fill="none" stroke="white" stroke-width="3" d="M147 100V129 M155 106 163 120 155 131"/>
+</svg>

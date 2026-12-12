@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <g transform="rotate(45 16 16)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <defs>
+      <path id="orbit" d="M3 12A13.6 13.6 0 0 1 29 12L24 9M29 12 30 6.5M29 20A13.6 13.6 0 0 1 3 20L8 23M3 20 2 25.5"/>
+    </defs>
+    <use href="#orbit" stroke="#27170c" stroke-width="3.5"/>
+    <use href="#orbit" stroke="#ffb638" stroke-width="1.8"/>
+  </g>
+  <path d="M16 7 22.5 16 16 25 9.5 16Z" fill="#ff9b19" stroke="#23160c" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M16 7 22.5 16 16 18.5Z" fill="#fff"/>
+  <path d="M16 7 9.5 16 16 18.5Z" fill="#ffdb6e"/>
+  <path d="M16 18.5 22.5 16 16 25Z" fill="#fff1bc"/>
+  <path d="M16 7 22.5 16 16 25 9.5 16Z" fill="none" stroke="#fff4d0"/>
+</svg>

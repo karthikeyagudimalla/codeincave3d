@@ -1,0 +1,101 @@
+@media (any-hover: hover) and (any-pointer: fine) and (forced-colors: none) {
+  main {
+    cursor:
+      url('./cursor.svg') 2 2,
+      auto;
+  }
+  main :is(a, button, summary, .chip) {
+    cursor:
+      url('./cursor.svg') 2 2,
+      pointer;
+  }
+  main :is(input:not([type='radio']), textarea) {
+    cursor: text;
+  }
+  main [data-rotate] {
+    cursor:
+      url('./cursor-drag.svg') 16 16,
+      move;
+  }
+  main [data-rotate]:active {
+    cursor:
+      url('./cursor-dragging.svg') 16 16,
+      move;
+  }
+  /* Keep the native SVG fallback until the mouse tracker is visible. */
+  main:has(> .cursor-light:not([hidden])) [data-rotate]:is(:hover, :active) {
+    cursor: none;
+  }
+}
+
+.cursor-light {
+  position: fixed;
+  inset: 0 auto auto 0;
+  z-index: 5;
+  pointer-events: none;
+  width: 360px;
+  height: 360px;
+  mix-blend-mode: screen;
+}
+.cursor-light::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.15s;
+  background: radial-gradient(
+    circle closest-side,
+    #fff1b599,
+    #ffc05573 4%,
+    #ffa33648 12%,
+    #ff8d222b 28%,
+    #ff7a1712 55%,
+    #ff701000
+  );
+}
+main:has(:is(.gold, input, textarea):hover) .cursor-light::before {
+  opacity: 0.35;
+}
+.cursor-light::after {
+  content: '';
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 34px;
+  height: 34px;
+  border: 1px solid #ffce77aa;
+  border-radius: 50%;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.65);
+  transition:
+    opacity 0.16s,
+    transform 0.2s ease-out;
+}
+main:has(:is(a, button:not(.opening), .chip, summary):hover) .cursor-light::after {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+main:has([data-rotate]:is(:hover, :active)) .cursor-light {
+  mix-blend-mode: normal;
+}
+main:has([data-rotate]:is(:hover, :active)) .cursor-light::after {
+  width: 48px;
+  height: 48px;
+  border: 0;
+  background: url('./cursor-drag.svg') center / contain no-repeat;
+  filter: drop-shadow(0 0 5px #ffa127ad);
+  opacity: 1;
+  transform: translate(-50%, -50%);
+  transition: none;
+}
+main:has([data-rotate]:active) .cursor-light::after {
+  background-image: url('./cursor-dragging.svg');
+  animation: rotate-crystal 2.4s linear infinite;
+}
+@keyframes rotate-crystal {
+  from {
+    transform: translate(-50%, -50%) scale(0.85);
+  }
+  to {
+    transform: translate(-50%, -50%) scale(0.85) rotate(1turn);
+  }
+}
