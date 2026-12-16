@@ -157,7 +157,6 @@ html:has([data-passing='true']) {
 }
 .passage {
   height: 100dvh;
-  --flight: 0;
 }
 .passage::before {
   content: '';
@@ -174,6 +173,9 @@ html:has([data-passing='true']) {
   opacity: calc(1 - var(--landing, 0));
   display: flex;
   align-items: center;
+}
+.skip-flight {
+  padding-block: 14px;
   text-transform: uppercase;
   font-size: 11px;
   font-weight: 600;
@@ -181,51 +183,20 @@ html:has([data-passing='true']) {
   gap: 12px;
   text-shadow: 0 1px 5px black;
 }
-.skip-flight {
-  padding-block: 14px;
-}
 .skip-flight svg,
-.flight-cue svg,
 .skip-flight:hover,
-.flight-cue:hover {
+.flight-cue {
   color: var(--gold);
 }
 .flight-cue {
   position: fixed;
-  bottom: max(4.5svh, 20px);
+  bottom: max(4.5svh, 20px, env(safe-area-inset-bottom));
   left: 50%;
   transform: translateX(-50%);
-  flex-direction: column;
   padding: 10px;
-  text-shadow:
-    0 2px 6px #000,
-    0 0 18px #000;
 }
-.flight-meter {
-  background: #ffe5c54a;
-  height: 2px;
-  width: 176px;
-  margin-top: 4px;
-}
-.flight-meter::before {
-  content: '';
-  display: block;
-  height: 100%;
-  background: #ffc369;
-  box-shadow: 0 0 9px #ffae33;
-  transform-origin: left;
-  transform: scaleX(max(0.025, var(--flight)));
-}
-.touch-cue {
-  display: none;
-}
-@media (pointer: coarse) {
-  .wheel-cue {
-    display: none;
-  }
-  .touch-cue {
-    display: block;
-  }
+.flight-cue svg {
+  filter: drop-shadow(0 0 6px #ffae3370);
 }
 @media (max-width: 540px) {
   .skip-flight {
@@ -236,7 +207,7 @@ html:has([data-passing='true']) {
 }
 @media (prefers-reduced-motion: no-preference) {
   .flight-cue svg {
-    animation: lead-down 1.8s ease-in-out infinite;
+    animation: lead-up 1.8s ease-in-out infinite;
   }
   [data-opening='false'] .journey #top .headline {
     animation: homepage-rise 0.65s ease-out;
@@ -249,8 +220,8 @@ html:has([data-passing='true']) {
     animation: homepage-rise 0.45s ease-out;
   }
 }
-@keyframes lead-down {
+@keyframes lead-up {
   50% {
-    transform: translateY(5px);
+    transform: translateY(-5px);
   }
 }

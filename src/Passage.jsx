@@ -86,7 +86,6 @@ export default function Passage({ moveCamera, setPassing, ready, opening }) {
       const p = Math.max(0, Math.min(1, from + (direction * elapsed) / flightDuration))
       progress.current = p
       moveCamera(p)
-      node.style.setProperty('--flight', p)
       const settle = Math.max(0, (p - 0.68) / 0.32)
       main.style.setProperty('--landing', settle * settle * (3 - 2 * settle))
       if (p === 1 && playing) setPassing(false)
@@ -107,19 +106,18 @@ export default function Passage({ moveCamera, setPassing, ready, opening }) {
         aria-label="Play the flight to the homepage"
       >
         <svg
-          width="21"
-          height="24"
-          viewBox="0 0 21 24"
+          width="28"
+          height="28"
+          viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
-          strokeWidth="1.6"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
           aria-hidden="true"
         >
-          <path d="M3 6 10.5 13 18 6M3 13 10.5 20 18 13" />
+          <path d="M12 21V3M4 11l8-8 8 8" />
         </svg>
-        <span className="wheel-cue">Scroll to enter</span>
-        <span className="touch-cue">Swipe up to enter</span>
-        <span className="flight-meter" aria-hidden="true" />
       </button>
     </div>
   )
